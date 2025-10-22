@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ffa1feb9-5b25-4d72-80ce-7890b1eaceeb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/controller/KlondikeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/controller/KlondikeTextualController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/BasicKlondike.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Card.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeCard.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeCardImp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Pile.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/PileInterface.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Suit.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/KlondikeCreator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/view/KlondikeTextualView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/view/TextualView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeControllerTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeModelTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeTextualViewTests.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="easygo" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "abhinav-tavildar"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/neu-cs3100/f25-hw04-abhinav-tavildar.git",
+    "accountId": "686d1d5b-fa19-4049-a94e-71c6b44483e2"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="34H17mMzFyk2PugxwCO5eocq01W" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/abhin/IdeaProjects/f25-hw04-abhinav-tavildar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\abhin\IdeaProjects\f25-hw04-abhinav-tavildar" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.25557.131" />
+        <option value="bundled-js-predefined-d6986cc7102b-b598e85cdad2-JavaScript-IU-252.25557.131" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ffa1feb9-5b25-4d72-80ce-7890b1eaceeb" name="Changes" comment="" />
+      <created>1760855517899</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760855517899</updated>
+      <workItem from="1760855519165" duration="11443000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
