@@ -4,8 +4,8 @@ import java.io.InputStreamReader;
 import klondike.controller.KlondikeController;
 import klondike.controller.KlondikeTextualController;
 import klondike.model.hw02.KlondikeModel;
-import klondike.model.hw04.GameType;
 import klondike.model.hw04.KlondikeCreator;
+import klondike.model.hw04.KlondikeCreator.GameType;
 
 /**
  * Main class for all klondike related games.
@@ -50,10 +50,10 @@ public final class Klondike {
     }
 
     KlondikeModel model;
-    if (type == GameType.WHITEHEAD) {
-      model = KlondikeCreator.create(GameType.WHITEHEAD);
+    if (type == KlondikeCreator.GameType.WHITEHEAD) {
+      model = KlondikeCreator.create(KlondikeCreator.GameType.WHITEHEAD);
     } else {
-      model = KlondikeCreator.create(GameType.BASIC);
+      model = KlondikeCreator.create(KlondikeCreator.GameType.BASIC);
     }
 
     KlondikeController controller =

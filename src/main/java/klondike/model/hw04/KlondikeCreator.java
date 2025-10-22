@@ -7,6 +7,11 @@ import klondike.model.hw02.KlondikeModel;
  * Factory which has create method, allowing to choose gametype.
  */
 public final class KlondikeCreator {
+
+  /**
+   * represents the two different types of games (so far), basic and whitehead klondike.
+   */
+  public enum GameType { BASIC, WHITEHEAD }
   private KlondikeCreator() {}
 
   /**
