@@ -161,7 +161,6 @@ public class WhiteheadKlondike implements KlondikeModel {
 
     Pile sourcePile = cascadePiles.get(srcPile);
     Pile targetPile = cascadePiles.get(destPile);
-
     if (sourcePile.isEmpty()) {
       throw new IllegalStateException("Source pile is empty");
     }
@@ -174,8 +173,9 @@ public class WhiteheadKlondike implements KlondikeModel {
 
     if (movingCards.size() > 1) {
       List<KlondikeCardImp> run = new ArrayList<>();
-      for (Card c : movingCards)
+      for (Card c : movingCards) {
         run.add((KlondikeCardImp) c);
+      }
       if (!(descendingByOne(run) && allSameSuit(run))) {
         throw new IllegalStateException("Run must be same suit and descending by 1");
       }

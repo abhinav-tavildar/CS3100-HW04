@@ -4,6 +4,7 @@ import java.io.InputStreamReader;
 import klondike.controller.KlondikeController;
 import klondike.controller.KlondikeTextualController;
 import klondike.model.hw02.KlondikeModel;
+import klondike.model.hw04.GameType;
 import klondike.model.hw04.KlondikeCreator;
 
 /**
@@ -22,25 +23,25 @@ public final class Klondike {
 
     String variant = args[0].toLowerCase();
 
-    KlondikeCreator.GameType type;
+    GameType type;
     if (variant.equals("basic")) {
-      type = KlondikeCreator.GameType.BASIC;
+      type = GameType.BASIC;
     } else if (variant.equals("whitehead")) {
-      type = KlondikeCreator.GameType.WHITEHEAD;
+      type = GameType.WHITEHEAD;
     } else {
       throw new IllegalArgumentException("unknown variant: " + variant);
     }
 
-    int cPiles = 7;
-    int dPiles = 3;
+    int casPiles = 7;
+    int drawPiles = 3;
     for (int index = 1; index < args.length && index <= 2; index++) {
       try {
         int num = Integer.parseInt(args[index]);
         if (num > 0) {
           if (index == 1) {
-            cPiles = num;
+            casPiles = num;
           } else {
-            dPiles = num;
+            drawPiles = num;
           }
         }
       } catch (NumberFormatException e) {
@@ -49,14 +50,14 @@ public final class Klondike {
     }
 
     KlondikeModel model;
-    if (type == KlondikeCreator.GameType.WHITEHEAD) {
-      model = KlondikeCreator.create(KlondikeCreator.GameType.WHITEHEAD);
+    if (type == GameType.WHITEHEAD) {
+      model = KlondikeCreator.create(GameType.WHITEHEAD);
     } else {
-      model = KlondikeCreator.create(KlondikeCreator.GameType.BASIC);
+      model = KlondikeCreator.create(GameType.BASIC);
     }
 
     KlondikeController controller =
         new KlondikeTextualController(new InputStreamReader(System.in), System.out);
-    controller.playGame(model, model.createNewDeck(), true, cPiles, dPiles);
+    controller.playGame(model, model.createNewDeck(), true, casPiles, drawPiles);
   }
 }

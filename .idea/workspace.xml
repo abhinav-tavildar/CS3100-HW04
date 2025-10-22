@@ -5,24 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ffa1feb9-5b25-4d72-80ce-7890b1eaceeb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/controller/KlondikeController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/controller/KlondikeTextualController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/BasicKlondike.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Card.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeCard.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeCardImp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/KlondikeModel.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Pile.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/PileInterface.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/Suit.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/KlondikeCreator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/view/KlondikeTextualView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/view/TextualView.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeControllerTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeModelTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/klondike/KlondikeTextualViewTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/GameType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/KlondikeCreator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/KlondikeCreator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,6 +42,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="Enum" />
       </list>
     </option>
   </component>
@@ -85,6 +73,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
@@ -118,7 +107,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1760855517899</updated>
-      <workItem from="1760855519165" duration="11443000" />
+      <workItem from="1760855519165" duration="14610000" />
     </task>
     <servers />
   </component>
