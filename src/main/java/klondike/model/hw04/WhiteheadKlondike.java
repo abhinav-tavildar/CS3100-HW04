@@ -301,8 +301,9 @@ public class WhiteheadKlondike implements KlondikeModel {
       yetToDraw.add(drawDeck.removeFirst());
     }
 
-    int refill = Math.min(numDraw - drawDeck.size(), yetToDraw.size());
-    for (int i = 0; i < refill; i++) {
+    int cardsNeeded = numDraw - drawDeck.size();
+    int refill = Math.min(cardsNeeded, yetToDraw.size());
+    for (int idx = 0; idx < refill; idx++) {
       drawDeck.add(yetToDraw.remove(0));
     }
   }
