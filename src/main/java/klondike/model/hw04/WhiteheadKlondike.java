@@ -45,19 +45,17 @@ public class WhiteheadKlondike extends AbstractKlondike {
       for (Card card : movingCards) {
         run.add((KlondikeCardImp) card);
       }
-      if (!(descendingByOne(run) && allSameSuit(run))) {
+      if (!isValidRun(run)) {
         throw new IllegalStateException("Run must be same suit and descending by 1");
       }
     }
 
     KlondikeCardImp firstMoving = (KlondikeCardImp) movingCards.get(0);
-
     Pile targetPile = cascadePiles.get(destPile);
 
-    if (targetPile.isEmpty()) {
-    } else {
+    if (!targetPile.isEmpty()) {
       KlondikeCardImp destTop = (KlondikeCardImp) targetPile.top();
-      if (!(sameColor(destTop, firstMoving) && reduceOne(destTop, firstMoving))) {
+      if (!isValidMove(destTop, firstMoving)) {
         throw new IllegalStateException("Invalid move onto cascade pile");
       }
     }
@@ -85,7 +83,7 @@ public class WhiteheadKlondike extends AbstractKlondike {
 
     if (!targetPile.isEmpty()) {
       KlondikeCardImp destTop = (KlondikeCardImp) targetPile.top();
-      if (!(sameColor(destTop, movingCard) && reduceOne(destTop, movingCard))) {
+      if (!isValidMove(destTop, movingCard)) {
         throw new IllegalStateException("Invalid move onto cascade pile");
       }
     }
@@ -148,33 +146,24 @@ public class WhiteheadKlondike extends AbstractKlondike {
     return true;
   }
 
-  //helper to check if same color
-  private boolean sameColor(KlondikeCardImp eg1, KlondikeCardImp eg2) {
-    boolean redA = eg1.getSuit() == Suit.HEARTS || eg1.getSuit() == Suit.DIAMONDS;
-    boolean redB = eg2.getSuit() == Suit.HEARTS || eg2.getSuit() == Suit.DIAMONDS;
-    return redA == redB;
+  //check to confirm if the move from the higher card to lower card is allowed
+  private boolean isValidMove(KlondikeCardImp high, KlondikeCardImp low) {
+    boolean redOne = high.getSuit() == Suit.HEARTS || high.getSuit() == Suit.DIAMONDS;
+    boolean redTwo = low.getSuit() == Suit.HEARTS || low.getSuit() == Suit.DIAMONDS;
+    boolean sameColor = redOne == redTwo;
+    boolean reduceOne = high.getNum() - 1 == low.getNum();
+    return sameColor && reduceOne;
   }
 
-  //checks if higher card number is one more than lower card number
-  private boolean reduceOne(KlondikeCardImp high, KlondikeCardImp low) {
-    return high.getNum() - 1 == low.getNum();
-  }
+  //checks if run is valid (same suit and descending by one)
+  private boolean isValidRun(List<KlondikeCardImp> run) {
+    Suit suit = run.get(0).getSuit();
 
-  //checks if within run of cards all cards are descending by one
-  private boolean descendingByOne(List<KlondikeCardImp> run) {
-    for (int idx = 0; idx + 1 < run.size(); idx++) {
-      if (!reduceOne(run.get(idx), run.get(idx + 1))) {
+    for (int idx = 0; idx < run.size(); idx++) {
+      if (run.get(idx).getSuit() != suit) {
         return false;
       }
-    }
-    return true;
-  }
-
-  //checks if all cards are the same suit
-  private boolean allSameSuit(List<KlondikeCardImp> run) {
-    Suit suit = run.get(0).getSuit();
-    for (KlondikeCardImp cardd : run) {
-      if (cardd.getSuit() != suit) {
+      if (idx + 1 < run.size() && run.get(idx).getNum() - 1 != run.get(idx + 1).getNum()) {
         return false;
       }
     }

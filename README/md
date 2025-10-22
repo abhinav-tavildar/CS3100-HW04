@@ -1,0 +1,3 @@
+Some changes for this HW4:
+Created the AbstractKlondike class for the shared code between Basic and Whitehead Klondike
+Added Tests (put them in right directory this time)
