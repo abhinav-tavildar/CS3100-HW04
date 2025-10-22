@@ -45,7 +45,7 @@ public final class Klondike {
           }
         }
       } catch (NumberFormatException e) {
-        // ignore so no crashes
+        //don't do anything just ignore
       }
     }
 
@@ -58,6 +58,11 @@ public final class Klondike {
 
     KlondikeController controller =
         new KlondikeTextualController(new InputStreamReader(System.in), System.out);
-    controller.playGame(model, model.createNewDeck(), true, casPiles, drawPiles);
+
+    try {
+      controller.playGame(model, model.createNewDeck(), true, casPiles, drawPiles);
+    } catch (IllegalArgumentException | IllegalStateException e) {
+      // don't do anything just ignore
+    }
   }
 }
