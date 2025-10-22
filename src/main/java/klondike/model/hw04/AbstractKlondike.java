@@ -267,6 +267,7 @@ public abstract class AbstractKlondike implements KlondikeModel {
   /**
    * returns true if deck is valid and false if not.
    * @param deck is the deck that is being checked.
+   *
    * @return whether or not deck is valid.
    */
   protected boolean deckNotValidCheck(List<KlondikeCardImp> deck) {
@@ -347,6 +348,7 @@ public abstract class AbstractKlondike implements KlondikeModel {
 
   /**
    * helper to count the number of unique ranks.
+   *
    * @param run is the run that is given.
    * @return the number of unique ranks in int form.
    */
@@ -371,7 +373,7 @@ public abstract class AbstractKlondike implements KlondikeModel {
    *
    * @param allRuns is all the runs in this deck
    * @param expectedLength is the expected length of each deck
-   * @return
+   * @return whether all runs are valid or not
    */
   protected boolean validateAllRuns(List<List<KlondikeCardImp>> allRuns, int expectedLength) {
     for (List<KlondikeCardImp> run : allRuns) {
