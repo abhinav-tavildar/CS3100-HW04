@@ -266,8 +266,8 @@ public abstract class AbstractKlondike implements KlondikeModel {
 
   /**
    * returns true if deck is valid and false if not.
-   * @param deck is the deck that is being checked.
    *
+   * @param deck is the deck that is being checked.
    * @return whether or not deck is valid.
    */
   protected boolean deckNotValidCheck(List<KlondikeCardImp> deck) {
