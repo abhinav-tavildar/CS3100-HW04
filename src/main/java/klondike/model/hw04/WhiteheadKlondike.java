@@ -214,8 +214,7 @@ public class WhiteheadKlondike implements KlondikeModel {
     Pile targetPile = cascadePiles.get(destPile);
     KlondikeCardImp movingCard = (KlondikeCardImp) drawDeck.get(0);
 
-    if (targetPile.isEmpty()) {
-    } else {
+    if (!targetPile.isEmpty()) {
       KlondikeCardImp destTop = (KlondikeCardImp) targetPile.top();
       if (!(sameColor(destTop, movingCard) && reduceOne(destTop, movingCard))) {
         throw new IllegalStateException("Invalid move onto cascade pile");
@@ -224,6 +223,10 @@ public class WhiteheadKlondike implements KlondikeModel {
 
     drawDeck.removeFirst();
     targetPile.add(movingCard);
+
+    if (drawDeck.size() < numDraw && !yetToDraw.isEmpty()) {
+      drawDeck.add(yetToDraw.remove(0));
+    }
   }
 
   @Override
@@ -381,7 +384,6 @@ public class WhiteheadKlondike implements KlondikeModel {
     if (card < 0 || card >= pile.size()) {
       throw new IllegalArgumentException("Invalid card index");
     }
-    // Whitehead rule 1: all cascade cards are visible
     return pile.get(card);
   }
 
