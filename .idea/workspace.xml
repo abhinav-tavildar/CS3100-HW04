@@ -5,7 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ffa1feb9-5b25-4d72-80ce-7890b1eaceeb" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/Klondike.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/AbstractKlondike.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/BasicKlondike.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw02/BasicKlondike.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/klondike/model/hw04/WhiteheadKlondike.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,8 +40,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="Enum" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -103,7 +106,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1760855517899</updated>
-      <workItem from="1760855519165" duration="19409000" />
+      <workItem from="1760855519165" duration="21758000" />
     </task>
     <servers />
   </component>
