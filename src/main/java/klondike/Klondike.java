@@ -45,7 +45,7 @@ public final class Klondike {
           }
         }
       } catch (NumberFormatException e) {
-        //don't do anything just ignore
+        // ignore so no crashes
       }
     }
 
