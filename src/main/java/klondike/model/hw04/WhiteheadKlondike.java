@@ -160,7 +160,7 @@ public class WhiteheadKlondike implements KlondikeModel {
     }
 
     Pile sourcePile = cascadePiles.get(srcPile);
-    Pile targetPile = cascadePiles.get(destPile);
+
     if (sourcePile.isEmpty()) {
       throw new IllegalStateException("Source pile is empty");
     }
@@ -182,6 +182,8 @@ public class WhiteheadKlondike implements KlondikeModel {
     }
 
     KlondikeCardImp firstMoving = (KlondikeCardImp) movingCards.get(0);
+
+    Pile targetPile = cascadePiles.get(destPile);
 
     if (targetPile.isEmpty()) {
     } else {
