@@ -343,10 +343,7 @@ public class WhiteheadKlondike implements KlondikeModel {
     if (!gameStarted) {
       throw new IllegalStateException("Game has not started yet");
     }
-    if (getScore() == totalNumCards) {
-      return true;
-    }
-    return drawDeck.isEmpty() && yetToDraw.isEmpty();
+    return getScore() == totalNumCards;
   }
 
   @Override
