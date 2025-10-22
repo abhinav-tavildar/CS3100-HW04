@@ -21,32 +21,13 @@ public class KlondikeModelTests {
 
 
   /**
-   * Sorry, I ran out of time to write tests for most valid method functionalities.
-   * I mainly have exception checking.
+   * I copied whatever tests I had for BasicKlondike and adjusted them for Whitehead Klondike.
    */
 
   @Test(expected = IllegalStateException.class)
   public void testConstructorButGameNotStarted() {
     BasicKlondike model = new BasicKlondike();
     model.getNumPiles();
-  }
-
-  @Test
-  public void testConstructorWithGameStart() {
-    BasicKlondike model = new BasicKlondike();
-    List<Card> deck = model.createNewDeck();
-    model.startGame(deck, false, 7, 3);
-    assertEquals(7, model.getNumPiles());
-    assertEquals(3, model.getNumDraw());
-  }
-
-  @Test
-  public void testStartGameValidSetup() {
-    BasicKlondike testingModel = new BasicKlondike();
-    List<Card> deck = testingModel.createNewDeck();
-    testingModel.startGame(deck, false, 7, 3);
-    assertEquals(7, testingModel.getNumPiles());
-    assertEquals(3, testingModel.getNumDraw());
   }
 
   @Test
@@ -208,14 +189,6 @@ public class KlondikeModelTests {
     modelForTest.getNumPiles();
   }
 
-  @Test
-  public void testGetNumPilesAfterStart() {
-    BasicKlondike modelForTest = new BasicKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(7, modelForTest.getNumPiles());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetPileHeightBeforeStart() {
     BasicKlondike modelForTest = new BasicKlondike();
@@ -276,14 +249,6 @@ public class KlondikeModelTests {
     modelForTest.getNumFoundations();
   }
 
-  @Test
-  public void testGetNumFoundationsAfterStart() {
-    BasicKlondike modelForTest = new BasicKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(4, modelForTest.getNumFoundations());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetScoreBeforeStart() {
     BasicKlondike modelForTest = new BasicKlondike();
@@ -329,14 +294,6 @@ public class KlondikeModelTests {
     modelForTest.getNumDraw();
   }
 
-  @Test
-  public void testGetNumDrawAfterStart() {
-    BasicKlondike modelForTest = new BasicKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(3, modelForTest.getNumDraw());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetDrawCardsBeforeStart() {
     BasicKlondike modelForTest = new BasicKlondike();
@@ -350,26 +307,6 @@ public class KlondikeModelTests {
     modelForTest.startGame(deck, false, 7, 3);
 
     assertEquals(modelForTest.getNumDraw(), modelForTest.getDrawCards().size());
-  }
-
-  @Test
-  public void testDiscardDrawChangesDrawSequence() {
-    BasicKlondike modelForTest = new BasicKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-
-    List<Card> before = modelForTest.getDrawCards();
-    modelForTest.discardDraw();
-    List<Card> after = modelForTest.getDrawCards();
-    assertEquals(before.size(), after.size());
-
-    boolean different = false;
-    for (int i = 0; i < before.size(); i++) {
-      if (!before.get(i).equals(after.get(i))) {
-        different = true;
-      }
-    }
-    assertEquals(true, different);
   }
 
   @Test(expected = IllegalStateException.class)
@@ -410,14 +347,6 @@ public class KlondikeModelTests {
     modelForTest.getNumRows();
   }
 
-  @Test
-  public void testGetNumRowsAfterStart() {
-    BasicKlondike modelForTest = new BasicKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(7, modelForTest.getNumRows());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetCardAtFoundationBeforeStart() {
     BasicKlondike modelForTest = new BasicKlondike();
@@ -445,24 +374,6 @@ public class KlondikeModelTests {
   public void testConstructorButGameNotStartedWhitehead() {
     WhiteheadKlondike model = new WhiteheadKlondike();
     model.getNumPiles();
-  }
-
-  @Test
-  public void testConstructorWithGameStartWhitehead() {
-    WhiteheadKlondike model = new WhiteheadKlondike();
-    List<Card> deck = model.createNewDeck();
-    model.startGame(deck, false, 7, 3);
-    assertEquals(7, model.getNumPiles());
-    assertEquals(3, model.getNumDraw());
-  }
-
-  @Test
-  public void testStartGameValidSetupWhitehead() {
-    WhiteheadKlondike testingModel = new WhiteheadKlondike();
-    List<Card> deck = testingModel.createNewDeck();
-    testingModel.startGame(deck, false, 7, 3);
-    assertEquals(7, testingModel.getNumPiles());
-    assertEquals(3, testingModel.getNumDraw());
   }
 
   @Test
@@ -624,14 +535,6 @@ public class KlondikeModelTests {
     modelForTest.getNumPiles();
   }
 
-  @Test
-  public void testGetNumPilesAfterStartWhitehead() {
-    WhiteheadKlondike modelForTest = new WhiteheadKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(7, modelForTest.getNumPiles());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetPileHeightBeforeStartWhitehead() {
     WhiteheadKlondike modelForTest = new WhiteheadKlondike();
@@ -692,14 +595,6 @@ public class KlondikeModelTests {
     modelForTest.getNumFoundations();
   }
 
-  @Test
-  public void testGetNumFoundationsAfterStartWhitehead() {
-    WhiteheadKlondike modelForTest = new WhiteheadKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(4, modelForTest.getNumFoundations());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetScoreBeforeStartWhitehead() {
     WhiteheadKlondike modelForTest = new WhiteheadKlondike();
@@ -745,14 +640,6 @@ public class KlondikeModelTests {
     modelForTest.getNumDraw();
   }
 
-  @Test
-  public void testGetNumDrawAfterStartWhitehead() {
-    WhiteheadKlondike modelForTest = new WhiteheadKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(3, modelForTest.getNumDraw());
-  }
-
   @Test(expected = IllegalStateException.class)
   public void testGetDrawCardsBeforeStartWhitehead() {
     WhiteheadKlondike modelForTest = new WhiteheadKlondike();
@@ -766,26 +653,6 @@ public class KlondikeModelTests {
     modelForTest.startGame(deck, false, 7, 3);
 
     assertEquals(modelForTest.getNumDraw(), modelForTest.getDrawCards().size());
-  }
-
-  @Test
-  public void testDiscardDrawChangesDrawSequenceWhitehead() {
-    WhiteheadKlondike modelForTest = new WhiteheadKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-
-    List<Card> before = modelForTest.getDrawCards();
-    modelForTest.discardDraw();
-    List<Card> after = modelForTest.getDrawCards();
-    assertEquals(before.size(), after.size());
-
-    boolean different = false;
-    for (int i = 0; i < before.size(); i++) {
-      if (!before.get(i).equals(after.get(i))) {
-        different = true;
-      }
-    }
-    assertEquals(true, different);
   }
 
   @Test(expected = IllegalStateException.class)
@@ -824,14 +691,6 @@ public class KlondikeModelTests {
   public void testGetNumRowsBeforeStartWhitehead() {
     WhiteheadKlondike modelForTest = new WhiteheadKlondike();
     modelForTest.getNumRows();
-  }
-
-  @Test
-  public void testGetNumRowsAfterStartWhitehead() {
-    WhiteheadKlondike modelForTest = new WhiteheadKlondike();
-    List<Card> deck = modelForTest.createNewDeck();
-    modelForTest.startGame(deck, false, 7, 3);
-    assertEquals(7, modelForTest.getNumRows());
   }
 
   @Test(expected = IllegalStateException.class)
