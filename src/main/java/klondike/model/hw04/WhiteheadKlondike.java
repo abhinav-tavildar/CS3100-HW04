@@ -296,14 +296,9 @@ public class WhiteheadKlondike implements KlondikeModel {
       throw new IllegalStateException("No draw cards to discard");
     }
 
-    int toDiscard = Math.min(numDraw, drawDeck.size());
-    for (int i = 0; i < toDiscard; i++) {
-      yetToDraw.add(drawDeck.removeFirst());
-    }
+    yetToDraw.add(drawDeck.removeFirst());
 
-    int cardsNeeded = numDraw - drawDeck.size();
-    int refill = Math.min(cardsNeeded, yetToDraw.size());
-    for (int idx = 0; idx < refill; idx++) {
+    if (!yetToDraw.isEmpty()) {
       drawDeck.add(yetToDraw.remove(0));
     }
   }
