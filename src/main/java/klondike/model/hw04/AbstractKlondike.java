@@ -250,8 +250,8 @@ public abstract class AbstractKlondike implements KlondikeModel {
     }
     List<Card> visible = new ArrayList<>();
     List<Card> cards = drawDeck.getCards();
-    for (int i = 0; i < numDraw && i < cards.size(); i++) {
-      visible.add(cards.get(i));
+    for (int idx = 0; idx < numDraw && idx < cards.size(); idx++) {
+      visible.add(cards.get(idx));
     }
     return visible;
   }

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KlondikeCardImp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.model.hw02</a> &gt; <span class="el_source">KlondikeCardImp.java</span></div><h1>KlondikeCardImp.java</h1><pre class="source lang-java linenums">package klondike.model.hw02;
+
+/**
+ * An implementation of Klondike Card which represents a card in the Klondike game.
+ */
+public class KlondikeCardImp implements KlondikeCard {
+  private final int cardNum;
+  private final Suit suit;
+
+  /**
+   * A constructor which initializes card number and suit.
+   *
+   * @param cardNum represents the number on the card.
+   * @param suit represents the suit of the card.
+   */
+<span class="fc" id="L16">  public KlondikeCardImp(int cardNum, Suit suit) {</span>
+<span class="pc bpc" id="L17" title="2 of 4 branches missed.">    if (cardNum &lt; 1 || cardNum &gt; 13) {</span>
+<span class="nc" id="L18">      throw new IllegalArgumentException(&quot;Invalid card number&quot;);</span>
+    }
+<span class="fc" id="L20">    this.cardNum = cardNum;</span>
+<span class="fc" id="L21">    this.suit = suit;</span>
+<span class="fc" id="L22">  }</span>
+
+  @Override
+  public int getNum() {
+<span class="fc" id="L26">    return cardNum;</span>
+  }
+
+  @Override
+  public Suit getSuit() {
+<span class="fc" id="L31">    return suit;</span>
+  }
+
+  @Override
+  public boolean isRed() {
+<span class="nc bnc" id="L36" title="All 4 branches missed.">    return this.suit == Suit.HEARTS || this.suit == Suit.DIAMONDS;</span>
+  }
+
+  @Override
+  public boolean sameColor(KlondikeCardImp other) {
+
+<span class="nc bnc" id="L42" title="All 2 branches missed.">    return this.isRed() == other.isRed();</span>
+  }
+
+  /**
+   * returns card value and suit in the format numbersuit.
+   * also converts 1, 11, 12, 13 to A, J, Q, K respectively if required.
+   *
+   * @return string version of card.
+   */
+  public String toString() {
+<span class="nc" id="L52">    String numtoStr = &quot;&quot;;</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">    if (cardNum == 1) {</span>
+<span class="nc" id="L54">      numtoStr = &quot;A&quot;;</span>
+<span class="nc bnc" id="L55" title="All 2 branches missed.">    } else if (cardNum == 11) {</span>
+<span class="nc" id="L56">      numtoStr = &quot;J&quot;;</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">    } else if (cardNum == 12) {</span>
+<span class="nc" id="L58">      numtoStr = &quot;Q&quot;;</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">    } else if (cardNum == 13) {</span>
+<span class="nc" id="L60">      numtoStr = &quot;K&quot;;</span>
+    } else {
+<span class="nc" id="L62">      numtoStr = cardNum + &quot;&quot;;</span>
+    }
+<span class="nc" id="L64">    return numtoStr + suit;</span>
+  }
+
+  @Override
+  public boolean equals(Object o) {
+<span class="nc bnc" id="L69" title="All 2 branches missed.">    if (this == o) {</span>
+<span class="nc" id="L70">      return true;</span>
+    }
+<span class="nc bnc" id="L72" title="All 2 branches missed.">    if (!(o instanceof Card other)) {</span>
+<span class="nc" id="L73">      return false;</span>
+    }
+<span class="nc" id="L75">    return this.toString().equals(other.toString());</span>
+  }
+
+  @Override
+  public int hashCode() {
+<span class="nc" id="L80">    return toString().hashCode();</span>
+  }
+
+  @Override
+  public boolean allowedToMoveOnto(KlondikeCardImp target) {
+<span class="nc bnc" id="L85" title="All 2 branches missed.">    if (target == null) {</span>
+<span class="nc" id="L86">      return false;</span>
+    }
+<span class="nc bnc" id="L88" title="All 4 branches missed.">    return !this.sameColor(target) &amp;&amp; this.getNum() + 1 == target.getNum();</span>
+  }
+
+  @Override
+  public boolean canMoveToFoundation(KlondikeCardImp topOfFoundation) {
+<span class="nc bnc" id="L93" title="All 2 branches missed.">    if (topOfFoundation == null) {</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">      return this.cardNum == 1;</span>
+    }
+<span class="nc bnc" id="L96" title="All 4 branches missed.">    return this.suit == topOfFoundation.suit &amp;&amp; this.cardNum == topOfFoundation.cardNum + 1;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

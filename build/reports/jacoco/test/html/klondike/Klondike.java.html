@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Klondike.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike</a> &gt; <span class="el_source">Klondike.java</span></div><h1>Klondike.java</h1><pre class="source lang-java linenums">package klondike;
+
+import java.io.InputStreamReader;
+import klondike.controller.KlondikeController;
+import klondike.controller.KlondikeTextualController;
+import klondike.model.hw02.KlondikeModel;
+import klondike.model.hw04.KlondikeCreator;
+import klondike.model.hw04.KlondikeCreator.GameType;
+
+/**
+ * Main class for all klondike related games.
+ */
+<span class="nc" id="L13">public final class Klondike {</span>
+  /**
+   * the main method for Klondike.
+   *
+   * @param args which you input.
+   */
+  public static void main(String[] args) {
+<span class="nc bnc" id="L20" title="All 2 branches missed.">    if (args.length &lt; 1) {</span>
+<span class="nc" id="L21">      throw new IllegalArgumentException(&quot;need to input which type of game&quot;);</span>
+    }
+
+<span class="nc" id="L24">    String variant = args[0].toLowerCase();</span>
+
+    GameType type;
+<span class="nc bnc" id="L27" title="All 2 branches missed.">    if (variant.equals(&quot;basic&quot;)) {</span>
+<span class="nc" id="L28">      type = GameType.BASIC;</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">    } else if (variant.equals(&quot;whitehead&quot;)) {</span>
+<span class="nc" id="L30">      type = GameType.WHITEHEAD;</span>
+    } else {
+<span class="nc" id="L32">      throw new IllegalArgumentException(&quot;unknown variant: &quot; + variant);</span>
+    }
+
+<span class="nc" id="L35">    int casPiles = 7;</span>
+<span class="nc" id="L36">    int drawPiles = 3;</span>
+<span class="nc bnc" id="L37" title="All 4 branches missed.">    for (int index = 1; index &lt; args.length &amp;&amp; index &lt;= 2; index++) {</span>
+      try {
+<span class="nc" id="L39">        int num = Integer.parseInt(args[index]);</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">        if (num &gt; 0) {</span>
+<span class="nc bnc" id="L41" title="All 2 branches missed.">          if (index == 1) {</span>
+<span class="nc" id="L42">            casPiles = num;</span>
+          } else {
+<span class="nc" id="L44">            drawPiles = num;</span>
+          }
+        }
+<span class="nc" id="L47">      } catch (NumberFormatException e) {</span>
+        //don't do anything just ignore
+<span class="nc" id="L49">      }</span>
+    }
+
+    KlondikeModel model;
+<span class="nc bnc" id="L53" title="All 2 branches missed.">    if (type == KlondikeCreator.GameType.WHITEHEAD) {</span>
+<span class="nc" id="L54">      model = KlondikeCreator.create(KlondikeCreator.GameType.WHITEHEAD);</span>
+    } else {
+<span class="nc" id="L56">      model = KlondikeCreator.create(KlondikeCreator.GameType.BASIC);</span>
+    }
+
+<span class="nc" id="L59">    KlondikeController controller =</span>
+        new KlondikeTextualController(new InputStreamReader(System.in), System.out);
+
+    try {
+<span class="nc" id="L63">      controller.playGame(model, model.createNewDeck(), true, casPiles, drawPiles);</span>
+<span class="nc" id="L64">    } catch (IllegalArgumentException | IllegalStateException e) {</span>
+      // don't do anything just ignore
+<span class="nc" id="L66">    }</span>
+<span class="nc" id="L67">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

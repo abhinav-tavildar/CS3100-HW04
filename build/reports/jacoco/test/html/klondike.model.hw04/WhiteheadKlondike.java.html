@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WhiteheadKlondike.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.model.hw04</a> &gt; <span class="el_source">WhiteheadKlondike.java</span></div><h1>WhiteheadKlondike.java</h1><pre class="source lang-java linenums">package klondike.model.hw04;
+
+import java.util.ArrayList;
+import java.util.List;
+import klondike.model.hw02.Card;
+import klondike.model.hw02.KlondikeCardImp;
+import klondike.model.hw02.Pile;
+import klondike.model.hw02.Suit;
+
+/**
+ * A class to represent the whitehead klondike game.
+ */
+<span class="fc" id="L13">public class WhiteheadKlondike extends AbstractKlondike {</span>
+
+  @Override
+  public void movePile(int srcPile, int numCards, int destPile) {
+<span class="nc bnc" id="L17" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L18">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L20" title="All 6 branches missed.">    if (srcPile &lt; 0 || srcPile &gt;= cascadePiles.size()</span>
+<span class="nc bnc" id="L21" title="All 2 branches missed.">        || destPile &lt; 0 || destPile &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L22">      throw new IllegalArgumentException(&quot;Invalid pile index&quot;);</span>
+    }
+<span class="nc bnc" id="L24" title="All 2 branches missed.">    if (srcPile == destPile) {</span>
+<span class="nc" id="L25">      throw new IllegalArgumentException(&quot;Source and destination piles cannot be the same&quot;);</span>
+    }
+<span class="nc bnc" id="L27" title="All 2 branches missed.">    if (numCards &lt; 1) {</span>
+<span class="nc" id="L28">      throw new IllegalArgumentException(&quot;Must move at least one card&quot;);</span>
+    }
+
+<span class="nc" id="L31">    Pile sourcePile = cascadePiles.get(srcPile);</span>
+
+<span class="nc bnc" id="L33" title="All 2 branches missed.">    if (sourcePile.isEmpty()) {</span>
+<span class="nc" id="L34">      throw new IllegalStateException(&quot;Source pile is empty&quot;);</span>
+    }
+<span class="nc bnc" id="L36" title="All 2 branches missed.">    if (numCards &gt; sourcePile.size()) {</span>
+<span class="nc" id="L37">      throw new IllegalArgumentException(&quot;Not enough cards to move&quot;);</span>
+    }
+
+<span class="nc" id="L40">    List&lt;Card&gt; movingCards = new ArrayList&lt;&gt;(</span>
+<span class="nc" id="L41">        sourcePile.getCards().subList(sourcePile.size() - numCards, sourcePile.size()));</span>
+
+<span class="nc bnc" id="L43" title="All 2 branches missed.">    if (movingCards.size() &gt; 1) {</span>
+<span class="nc" id="L44">      List&lt;KlondikeCardImp&gt; run = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L45" title="All 2 branches missed.">      for (Card card : movingCards) {</span>
+<span class="nc" id="L46">        run.add((KlondikeCardImp) card);</span>
+<span class="nc" id="L47">      }</span>
+<span class="nc bnc" id="L48" title="All 4 branches missed.">      if (!(descendingByOne(run) &amp;&amp; allSameSuit(run))) {</span>
+<span class="nc" id="L49">        throw new IllegalStateException(&quot;Run must be same suit and descending by 1&quot;);</span>
+      }
+    }
+
+<span class="nc" id="L53">    KlondikeCardImp firstMoving = (KlondikeCardImp) movingCards.get(0);</span>
+
+<span class="nc" id="L55">    Pile targetPile = cascadePiles.get(destPile);</span>
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">    if (targetPile.isEmpty()) {</span>
+    } else {
+<span class="nc" id="L59">      KlondikeCardImp destTop = (KlondikeCardImp) targetPile.top();</span>
+<span class="nc bnc" id="L60" title="All 4 branches missed.">      if (!(sameColor(destTop, firstMoving) &amp;&amp; reduceOne(destTop, firstMoving))) {</span>
+<span class="nc" id="L61">        throw new IllegalStateException(&quot;Invalid move onto cascade pile&quot;);</span>
+      }
+    }
+
+<span class="nc bnc" id="L65" title="All 2 branches missed.">    for (int idx = 0; idx &lt; numCards; idx++) {</span>
+<span class="nc" id="L66">      sourcePile.removeTop();</span>
+    }
+<span class="nc" id="L68">    targetPile.addAll(movingCards);</span>
+<span class="nc" id="L69">  }</span>
+
+  @Override
+  public void moveDraw(int destPile) {
+<span class="nc bnc" id="L73" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L74">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L76" title="All 4 branches missed.">    if (destPile &lt; 0 || destPile &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L77">      throw new IllegalArgumentException(&quot;Invalid pile index&quot;);</span>
+    }
+<span class="nc bnc" id="L79" title="All 2 branches missed.">    if (drawDeck.isEmpty()) {</span>
+<span class="nc" id="L80">      throw new IllegalStateException(&quot;Draw deck is empty&quot;);</span>
+    }
+
+<span class="nc" id="L83">    Pile targetPile = cascadePiles.get(destPile);</span>
+<span class="nc" id="L84">    KlondikeCardImp movingCard = (KlondikeCardImp) drawDeck.get(0);</span>
+
+<span class="nc bnc" id="L86" title="All 2 branches missed.">    if (!targetPile.isEmpty()) {</span>
+<span class="nc" id="L87">      KlondikeCardImp destTop = (KlondikeCardImp) targetPile.top();</span>
+<span class="nc bnc" id="L88" title="All 4 branches missed.">      if (!(sameColor(destTop, movingCard) &amp;&amp; reduceOne(destTop, movingCard))) {</span>
+<span class="nc" id="L89">        throw new IllegalStateException(&quot;Invalid move onto cascade pile&quot;);</span>
+      }
+    }
+
+<span class="nc" id="L93">    drawDeck.removeFirst();</span>
+<span class="nc" id="L94">    targetPile.add(movingCard);</span>
+
+<span class="nc bnc" id="L96" title="All 4 branches missed.">    if (drawDeck.size() &lt; numDraw &amp;&amp; !yetToDraw.isEmpty()) {</span>
+<span class="nc" id="L97">      drawDeck.add(yetToDraw.remove(0));</span>
+    }
+<span class="nc" id="L99">  }</span>
+
+  @Override
+  public void discardDraw() {
+<span class="nc bnc" id="L103" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L104">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L106" title="All 2 branches missed.">    if (drawDeck.isEmpty()) {</span>
+<span class="nc" id="L107">      throw new IllegalStateException(&quot;No draw cards to discard&quot;);</span>
+    }
+
+<span class="nc" id="L110">    yetToDraw.add(drawDeck.removeFirst());</span>
+
+<span class="nc bnc" id="L112" title="All 2 branches missed.">    if (!yetToDraw.isEmpty()) {</span>
+<span class="nc" id="L113">      drawDeck.add(yetToDraw.remove(0));</span>
+    }
+<span class="nc" id="L115">  }</span>
+
+  @Override
+  public boolean isGameOver() {
+<span class="nc bnc" id="L119" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L120">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L122" title="All 2 branches missed.">    return getScore() == totalNumCards;</span>
+  }
+
+  @Override
+  public Card getCardAt(int pileNum, int card) {
+<span class="nc bnc" id="L127" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L128">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L130" title="All 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L131">      throw new IllegalArgumentException(&quot;Invalid pile index&quot;);</span>
+    }
+<span class="nc" id="L133">    Pile pile = cascadePiles.get(pileNum);</span>
+<span class="nc bnc" id="L134" title="All 4 branches missed.">    if (card &lt; 0 || card &gt;= pile.size()) {</span>
+<span class="nc" id="L135">      throw new IllegalArgumentException(&quot;Invalid card index&quot;);</span>
+    }
+<span class="nc" id="L137">    return pile.get(card);</span>
+  }
+
+  @Override
+  public boolean isCardVisible(int pileNum, int card) {
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L143">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="pc bpc" id="L145" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L146">      throw new IllegalArgumentException(&quot;Invalid pile index&quot;);</span>
+    }
+<span class="fc" id="L148">    return true;</span>
+  }
+
+  //helper to check if same color
+  private boolean sameColor(KlondikeCardImp eg1, KlondikeCardImp eg2) {
+<span class="nc bnc" id="L153" title="All 4 branches missed.">    boolean redA = eg1.getSuit() == Suit.HEARTS || eg1.getSuit() == Suit.DIAMONDS;</span>
+<span class="nc bnc" id="L154" title="All 4 branches missed.">    boolean redB = eg2.getSuit() == Suit.HEARTS || eg2.getSuit() == Suit.DIAMONDS;</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">    return redA == redB;</span>
+  }
+
+  //checks if higher card number is one more than lower card number
+  private boolean reduceOne(KlondikeCardImp high, KlondikeCardImp low) {
+<span class="nc bnc" id="L160" title="All 2 branches missed.">    return high.getNum() - 1 == low.getNum();</span>
+  }
+
+  //checks if within run of cards all cards are descending by one
+  private boolean descendingByOne(List&lt;KlondikeCardImp&gt; run) {
+<span class="nc bnc" id="L165" title="All 2 branches missed.">    for (int idx = 0; idx + 1 &lt; run.size(); idx++) {</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">      if (!reduceOne(run.get(idx), run.get(idx + 1))) {</span>
+<span class="nc" id="L167">        return false;</span>
+      }
+    }
+<span class="nc" id="L170">    return true;</span>
+  }
+
+  //checks if all cards are the same suit
+  private boolean allSameSuit(List&lt;KlondikeCardImp&gt; run) {
+<span class="nc" id="L175">    Suit suit = run.get(0).getSuit();</span>
+<span class="nc bnc" id="L176" title="All 2 branches missed.">    for (KlondikeCardImp cardd : run) {</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">      if (cardd.getSuit() != suit) {</span>
+<span class="nc" id="L178">        return false;</span>
+      }
+<span class="nc" id="L180">    }</span>
+<span class="nc" id="L181">    return true;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

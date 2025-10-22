@@ -42,8 +42,8 @@ public class WhiteheadKlondike extends AbstractKlondike {
 
     if (movingCards.size() > 1) {
       List<KlondikeCardImp> run = new ArrayList<>();
-      for (Card c : movingCards) {
-        run.add((KlondikeCardImp) c);
+      for (Card card : movingCards) {
+        run.add((KlondikeCardImp) card);
       }
       if (!(descendingByOne(run) && allSameSuit(run))) {
         throw new IllegalStateException("Run must be same suit and descending by 1");
@@ -172,9 +172,9 @@ public class WhiteheadKlondike extends AbstractKlondike {
 
   //checks if all cards are the same suit
   private boolean allSameSuit(List<KlondikeCardImp> run) {
-    Suit s = run.get(0).getSuit();
+    Suit suit = run.get(0).getSuit();
     for (KlondikeCardImp cardd : run) {
-      if (cardd.getSuit() != s) {
+      if (cardd.getSuit() != suit) {
         return false;
       }
     }

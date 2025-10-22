@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AbstractKlondike.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.model.hw04</a> &gt; <span class="el_source">AbstractKlondike.java</span></div><h1>AbstractKlondike.java</h1><pre class="source lang-java linenums">package klondike.model.hw04;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import klondike.model.hw02.Card;
+import klondike.model.hw02.KlondikeCardImp;
+import klondike.model.hw02.KlondikeModel;
+import klondike.model.hw02.Pile;
+import klondike.model.hw02.Suit;
+
+/**
+ * Abstract class for any types of klondike games.
+ */
+public abstract class AbstractKlondike implements KlondikeModel {
+  protected List&lt;Pile&gt; cascadePiles;
+  protected List&lt;Pile&gt; foundationPiles;
+  protected List&lt;Card&gt; yetToDraw;
+  protected Pile drawDeck;
+  protected boolean gameStarted;
+  protected int numDraw;
+  protected int totalNumCards;
+
+  /**
+   * Constructor for abstract klondike.
+   */
+<span class="fc" id="L27">  public AbstractKlondike() {</span>
+<span class="fc" id="L28">    cascadePiles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L29">    foundationPiles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L30">    drawDeck = new Pile();</span>
+<span class="fc" id="L31">    yetToDraw = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L32">    gameStarted = false;</span>
+<span class="fc" id="L33">    numDraw = 0;</span>
+<span class="fc" id="L34">    totalNumCards = 0;</span>
+<span class="fc" id="L35">  }</span>
+
+  @Override
+  public List&lt;Card&gt; createNewDeck() {
+<span class="fc" id="L39">    List&lt;Card&gt; cardDeck = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">    for (Suit suit : Suit.values()) {</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">      for (int cardNum = 1; cardNum &lt;= 13; cardNum++) {</span>
+<span class="fc" id="L42">        cardDeck.add(new KlondikeCardImp(cardNum, suit));</span>
+      }
+    }
+<span class="fc" id="L45">    return cardDeck;</span>
+  }
+
+  @Override
+  public void startGame(List deck, boolean shuffle, int numPiles, int numDraw) {
+<span class="fc" id="L50">    validateStartGame(deck, numPiles, numDraw);</span>
+
+<span class="fc" id="L52">    List&lt;Card&gt; workable = new ArrayList&lt;&gt;(deck);</span>
+<span class="fc" id="L53">    totalNumCards = workable.size();</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">    if (shuffle) {</span>
+<span class="nc" id="L55">      Collections.shuffle(workable);</span>
+    }
+
+<span class="fc" id="L58">    int deckIndex = 0;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">    for (int currPile = 0; currPile &lt; numPiles; currPile++) {</span>
+<span class="fc" id="L60">      cascadePiles.add(new Pile());</span>
+    }
+
+<span class="fc bfc" id="L63" title="All 2 branches covered.">    for (int row = 0; row &lt; numPiles; row++) {</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">      for (int pile = row; pile &lt; numPiles; pile++) {</span>
+<span class="fc" id="L65">        cascadePiles.get(pile).add(workable.get(deckIndex));</span>
+<span class="fc" id="L66">        deckIndex++;</span>
+      }
+    }
+
+<span class="pc bpc" id="L70" title="1 of 4 branches missed.">    for (int idx = 0; idx &lt; numDraw &amp;&amp; deckIndex &lt; workable.size(); idx++) {</span>
+<span class="fc" id="L71">      this.drawDeck.add(workable.get(deckIndex));</span>
+<span class="fc" id="L72">      deckIndex++;</span>
+    }
+<span class="fc bfc" id="L74" title="All 2 branches covered.">    for (int di = deckIndex; di &lt; workable.size(); di++) {</span>
+<span class="fc" id="L75">      this.yetToDraw.add(workable.get(di));</span>
+    }
+<span class="fc" id="L77">    this.numDraw = numDraw;</span>
+
+<span class="fc bfc" id="L79" title="All 2 branches covered.">    for (Suit suit : Suit.values()) {</span>
+<span class="fc" id="L80">      int aceCount = 0;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">      for (Card card : workable) {</span>
+<span class="fc" id="L82">        KlondikeCardImp specCard = (KlondikeCardImp) card;</span>
+<span class="fc bfc" id="L83" title="All 4 branches covered.">        if (specCard.getSuit() == suit &amp;&amp; specCard.getNum() == 1) {</span>
+<span class="fc" id="L84">          aceCount++;</span>
+        }
+<span class="fc" id="L86">      }</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">      for (int indx = 0; indx &lt; aceCount; indx++) {</span>
+<span class="fc" id="L88">        foundationPiles.add(new Pile());</span>
+      }
+    }
+
+<span class="fc" id="L92">    this.gameStarted = true;</span>
+<span class="fc" id="L93">  }</span>
+
+  /**
+   * throws any exceptions if needed.
+   *
+   * @param deck the deck that will be used.
+   * @param numPiles is the number of cascade piles.
+   * @param numDraw is the number of draw piles.
+   */
+  protected void validateStartGame(List deck, int numPiles, int numDraw) {
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">    if (gameStarted) {</span>
+<span class="nc" id="L104">      throw new IllegalStateException(&quot;Game already started&quot;);</span>
+    }
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">    if (deck == null) {</span>
+<span class="nc" id="L107">      throw new IllegalArgumentException(&quot;Deck is null&quot;);</span>
+    }
+<span class="pc bpc" id="L109" title="2 of 4 branches missed.">    if (numPiles &lt; 1 || numDraw &lt; 1) {</span>
+<span class="nc" id="L110">      throw new IllegalArgumentException(&quot;Number of piles or draw must be greater than 1&quot;);</span>
+    }
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">    if (!deckNotValidCheck(deck)) {</span>
+<span class="nc" id="L113">      throw new IllegalArgumentException(&quot;Deck is not valid&quot;);</span>
+    }
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">    if (deck.size() &lt; (numPiles * (numPiles + 1)) / 2) {</span>
+<span class="nc" id="L116">      throw new IllegalArgumentException(&quot;Deck too small&quot;);</span>
+    }
+<span class="fc" id="L118">  }</span>
+
+  @Override
+  public void moveToFoundation(int srcPile, int foundationPile) {
+<span class="nc bnc" id="L122" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L123">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L125" title="All 4 branches missed.">    if (srcPile &lt; 0 || srcPile &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L126">      throw new IllegalArgumentException(&quot;Invalid source pile index&quot;);</span>
+    }
+<span class="nc bnc" id="L128" title="All 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundationPiles.size()) {</span>
+<span class="nc" id="L129">      throw new IllegalArgumentException(&quot;Invalid foundation pile index&quot;);</span>
+    }
+
+<span class="nc" id="L132">    Pile sourcePile = cascadePiles.get(srcPile);</span>
+<span class="nc bnc" id="L133" title="All 2 branches missed.">    if (sourcePile.isEmpty()) {</span>
+<span class="nc" id="L134">      throw new IllegalStateException(&quot;Source pile is empty&quot;);</span>
+    }
+
+<span class="nc" id="L137">    KlondikeCardImp movingCard = (KlondikeCardImp) sourcePile.top();</span>
+<span class="nc" id="L138">    Pile targetFoundation = foundationPiles.get(foundationPile);</span>
+<span class="nc" id="L139">    KlondikeCardImp topOfFoundation = null;</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">    if (!targetFoundation.isEmpty()) {</span>
+<span class="nc" id="L141">      topOfFoundation = (KlondikeCardImp) targetFoundation.top();</span>
+    }
+<span class="nc bnc" id="L143" title="All 2 branches missed.">    if (!movingCard.canMoveToFoundation(topOfFoundation)) {</span>
+<span class="nc" id="L144">      throw new IllegalStateException(&quot;Invalid move to foundation pile&quot;);</span>
+    }
+<span class="nc" id="L146">    sourcePile.removeTop();</span>
+<span class="nc" id="L147">    targetFoundation.add(movingCard);</span>
+<span class="nc" id="L148">  }</span>
+
+  @Override
+  public void moveDrawToFoundation(int foundationPile) {
+<span class="nc bnc" id="L152" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L153">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L155" title="All 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundationPiles.size()) {</span>
+<span class="nc" id="L156">      throw new IllegalArgumentException(&quot;Invalid foundation pile index&quot;);</span>
+    }
+<span class="nc bnc" id="L158" title="All 2 branches missed.">    if (drawDeck.isEmpty()) {</span>
+<span class="nc" id="L159">      throw new IllegalStateException(&quot;Draw deck is empty&quot;);</span>
+    }
+
+<span class="nc" id="L162">    KlondikeCardImp movingCard = (KlondikeCardImp) drawDeck.get(0);</span>
+<span class="nc" id="L163">    Pile targetFoundation = foundationPiles.get(foundationPile);</span>
+
+<span class="nc" id="L165">    KlondikeCardImp topOfFoundation = null;</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">    if (!targetFoundation.isEmpty()) {</span>
+<span class="nc" id="L167">      topOfFoundation = (KlondikeCardImp) targetFoundation.top();</span>
+    }
+
+<span class="nc bnc" id="L170" title="All 2 branches missed.">    if (!movingCard.canMoveToFoundation(topOfFoundation)) {</span>
+<span class="nc" id="L171">      throw new IllegalStateException(&quot;Invalid move to foundation pile&quot;);</span>
+    }
+
+<span class="nc" id="L174">    drawDeck.removeFirst();</span>
+<span class="nc" id="L175">    targetFoundation.add(movingCard);</span>
+<span class="nc" id="L176">  }</span>
+
+  @Override
+  public int getNumRows() {
+<span class="nc bnc" id="L180" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L181">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc" id="L183">    int maxHeight = 0;</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">    for (Pile pile : cascadePiles) {</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">      if (pile.size() &gt; maxHeight) {</span>
+<span class="nc" id="L186">        maxHeight = pile.size();</span>
+      }
+<span class="nc" id="L188">    }</span>
+<span class="nc" id="L189">    return maxHeight;</span>
+  }
+
+  @Override
+  public int getNumPiles() {
+<span class="pc bpc" id="L194" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L195">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="fc" id="L197">    return cascadePiles.size();</span>
+  }
+
+  @Override
+  public int getNumDraw() {
+<span class="pc bpc" id="L202" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L203">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="fc" id="L205">    return numDraw;</span>
+  }
+
+  @Override
+  public int getScore() {
+<span class="nc bnc" id="L210" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L211">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc" id="L213">    int score = 0;</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">    for (Pile pile : foundationPiles) {</span>
+<span class="nc" id="L215">      score += pile.size();</span>
+<span class="nc" id="L216">    }</span>
+<span class="nc" id="L217">    return score;</span>
+  }
+
+  @Override
+  public int getPileHeight(int pileNum) {
+<span class="nc bnc" id="L222" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L223">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L225" title="All 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= cascadePiles.size()) {</span>
+<span class="nc" id="L226">      throw new IllegalArgumentException(&quot;Invalid pile index&quot;);</span>
+    }
+<span class="nc" id="L228">    return cascadePiles.get(pileNum).size();</span>
+  }
+
+  @Override
+  public Card getCardAt(int foundationPile) {
+<span class="nc bnc" id="L233" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L234">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc bnc" id="L236" title="All 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundationPiles.size()) {</span>
+<span class="nc" id="L237">      throw new IllegalArgumentException(&quot;Invalid foundation pile index&quot;);</span>
+    }
+<span class="nc" id="L239">    Pile pile = foundationPiles.get(foundationPile);</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">    if (pile.isEmpty()) {</span>
+<span class="nc" id="L241">      return null;</span>
+    }
+<span class="nc" id="L243">    return pile.top();</span>
+  }
+
+  @Override
+  public List&lt;Card&gt; getDrawCards() {
+<span class="nc bnc" id="L248" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L249">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc" id="L251">    List&lt;Card&gt; visible = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L252">    List&lt;Card&gt; cards = drawDeck.getCards();</span>
+<span class="nc bnc" id="L253" title="All 4 branches missed.">    for (int idx = 0; idx &lt; numDraw &amp;&amp; idx &lt; cards.size(); idx++) {</span>
+<span class="nc" id="L254">      visible.add(cards.get(idx));</span>
+    }
+<span class="nc" id="L256">    return visible;</span>
+  }
+
+  @Override
+  public int getNumFoundations() {
+<span class="nc bnc" id="L261" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L262">      throw new IllegalStateException(&quot;Game has not started yet&quot;);</span>
+    }
+<span class="nc" id="L264">    return foundationPiles.size();</span>
+  }
+
+  /**
+   * returns true if deck is valid and false if not.
+   *
+   * @param deck is the deck that is being checked.
+   * @return whether or not deck is valid.
+   */
+  protected boolean deckNotValidCheck(List&lt;KlondikeCardImp&gt; deck) {
+<span class="pc bpc" id="L274" title="2 of 4 branches missed.">    if (deck == null || deck.isEmpty()) {</span>
+<span class="nc" id="L275">      return false;</span>
+    }
+
+<span class="fc" id="L278">    List&lt;List&lt;KlondikeCardImp&gt;&gt; allRuns = separateDeckBySuit(deck);</span>
+<span class="pc bpc" id="L279" title="1 of 2 branches missed.">    if (allRuns == null) {</span>
+<span class="nc" id="L280">      return false;</span>
+    }
+
+<span class="fc" id="L283">    int expectedLength = getExpectedRunLength(allRuns);</span>
+<span class="pc bpc" id="L284" title="1 of 2 branches missed.">    if (expectedLength == -1) {</span>
+<span class="nc" id="L285">      return false;</span>
+    }
+
+<span class="fc" id="L288">    return validateAllRuns(allRuns, expectedLength);</span>
+  }
+
+  /**
+   * helper to separate deck by suit.
+   *
+   * @param deck that is being separated.
+   * @return the list of each run by suit.
+   */
+  protected List&lt;List&lt;KlondikeCardImp&gt;&gt; separateDeckBySuit(List&lt;KlondikeCardImp&gt; deck) {
+<span class="fc" id="L298">    List&lt;KlondikeCardImp&gt; hearts = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L299">    List&lt;KlondikeCardImp&gt; diamonds = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L300">    List&lt;KlondikeCardImp&gt; clubs = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L301">    List&lt;KlondikeCardImp&gt; spades = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L303" title="All 2 branches covered.">    for (KlondikeCardImp card : deck) {</span>
+<span class="pc bpc" id="L304" title="1 of 2 branches missed.">      if (card == null) {</span>
+<span class="nc" id="L305">        return null;</span>
+      }
+<span class="fc bfc" id="L307" title="All 2 branches covered.">      if (card.getSuit() == Suit.HEARTS) {</span>
+<span class="fc" id="L308">        hearts.add(card);</span>
+<span class="fc bfc" id="L309" title="All 2 branches covered.">      } else if (card.getSuit() == Suit.DIAMONDS) {</span>
+<span class="fc" id="L310">        diamonds.add(card);</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">      } else if (card.getSuit() == Suit.CLUBS) {</span>
+<span class="fc" id="L312">        clubs.add(card);</span>
+<span class="pc bpc" id="L313" title="1 of 2 branches missed.">      } else if (card.getSuit() == Suit.SPADES) {</span>
+<span class="fc" id="L314">        spades.add(card);</span>
+      } else {
+<span class="nc" id="L316">        return null;</span>
+      }
+<span class="fc" id="L318">    }</span>
+
+<span class="fc" id="L320">    List&lt;List&lt;KlondikeCardImp&gt;&gt; allRuns = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L321">    allRuns.add(hearts);</span>
+<span class="fc" id="L322">    allRuns.add(diamonds);</span>
+<span class="fc" id="L323">    allRuns.add(clubs);</span>
+<span class="fc" id="L324">    allRuns.add(spades);</span>
+<span class="fc" id="L325">    return allRuns;</span>
+  }
+
+  /**
+   * helper to find run length of one length which will check against other runs.
+   *
+   * @param allRuns is a list of all the runs.
+   * @return the length of the expected runs .
+   */
+  protected int getExpectedRunLength(List&lt;List&lt;KlondikeCardImp&gt;&gt; allRuns) {
+<span class="fc" id="L335">    int expectedLength = -1;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">    for (List&lt;KlondikeCardImp&gt; run : allRuns) {</span>
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">      if (!run.isEmpty()) {</span>
+<span class="fc" id="L338">        int uniqueCount = countUniqueRanks(run);</span>
+<span class="fc bfc" id="L339" title="All 2 branches covered.">        if (expectedLength == -1) {</span>
+<span class="fc" id="L340">          expectedLength = uniqueCount;</span>
+<span class="pc bpc" id="L341" title="1 of 2 branches missed.">        } else if (uniqueCount != expectedLength) {</span>
+<span class="nc" id="L342">          return -1;</span>
+        }
+      }
+<span class="fc" id="L345">    }</span>
+<span class="fc" id="L346">    return expectedLength;</span>
+  }
+
+  /**
+   * helper to count the number of unique ranks.
+   *
+   * @param run is the run that is given.
+   * @return the number of unique ranks in int form.
+   */
+  protected int countUniqueRanks(List&lt;KlondikeCardImp&gt; run) {
+<span class="fc" id="L356">    int uniqueCount = 0;</span>
+<span class="fc bfc" id="L357" title="All 2 branches covered.">    for (int rank = 1; rank &lt;= 13; rank++) {</span>
+<span class="fc" id="L358">      boolean found = false;</span>
+<span class="fc bfc" id="L359" title="All 2 branches covered.">      for (KlondikeCardImp card : run) {</span>
+<span class="fc bfc" id="L360" title="All 2 branches covered.">        if (card.getNum() == rank) {</span>
+<span class="fc" id="L361">          found = true;</span>
+        }
+<span class="fc" id="L363">      }</span>
+<span class="pc bpc" id="L364" title="1 of 2 branches missed.">      if (found) {</span>
+<span class="fc" id="L365">        uniqueCount++;</span>
+      }
+    }
+<span class="fc" id="L368">    return uniqueCount;</span>
+  }
+
+  /**
+   * validates all runs and returns true if they are all valid (combines all other helpers).
+   *
+   * @param allRuns is all the runs in this deck
+   * @param expectedLength is the expected length of each deck
+   * @return whether all runs are valid or not
+   */
+  protected boolean validateAllRuns(List&lt;List&lt;KlondikeCardImp&gt;&gt; allRuns, int expectedLength) {
+<span class="fc bfc" id="L379" title="All 2 branches covered.">    for (List&lt;KlondikeCardImp&gt; run : allRuns) {</span>
+<span class="pc bpc" id="L380" title="1 of 2 branches missed.">      if (!run.isEmpty()) {</span>
+<span class="pc bpc" id="L381" title="1 of 2 branches missed.">        if (!hasAce(run)) {</span>
+<span class="nc" id="L382">          return false;</span>
+        }
+<span class="pc bpc" id="L384" title="1 of 2 branches missed.">        if (!hasConsecutiveRanks(run, expectedLength)) {</span>
+<span class="nc" id="L385">          return false;</span>
+        }
+      }
+<span class="fc" id="L388">    }</span>
+<span class="fc" id="L389">    return true;</span>
+  }
+
+  /**
+   * returns true if this run has an ace.
+   *
+   * @param run is the run that is given.
+   * @return true if this run has an ace, false ortherwise
+   */
+  protected boolean hasAce(List&lt;KlondikeCardImp&gt; run) {
+<span class="pc bpc" id="L399" title="1 of 2 branches missed.">    for (KlondikeCardImp card : run) {</span>
+<span class="pc bpc" id="L400" title="1 of 2 branches missed.">      if (card.getNum() == 1) {</span>
+<span class="fc" id="L401">        return true;</span>
+      }
+<span class="nc" id="L403">    }</span>
+<span class="nc" id="L404">    return false;</span>
+  }
+
+  /**
+   * returns true if this run has consecutive ranks.
+   *
+   * @param run the run that is being given.
+   * @param expectedLength is the expected length of the run.
+   * @return whether or not this run has consecutive rnaks.
+   */
+  protected boolean hasConsecutiveRanks(List&lt;KlondikeCardImp&gt; run, int expectedLength) {
+<span class="fc bfc" id="L415" title="All 2 branches covered.">    for (int rank = 1; rank &lt;= expectedLength; rank++) {</span>
+<span class="fc" id="L416">      boolean found = false;</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">      for (KlondikeCardImp card : run) {</span>
+<span class="fc bfc" id="L418" title="All 2 branches covered.">        if (card.getNum() == rank) {</span>
+<span class="fc" id="L419">          found = true;</span>
+        }
+<span class="fc" id="L421">      }</span>
+<span class="pc bpc" id="L422" title="1 of 2 branches missed.">      if (!found) {</span>
+<span class="nc" id="L423">        return false;</span>
+      }
+    }
+<span class="fc" id="L426">    return true;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

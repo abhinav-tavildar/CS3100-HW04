@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KlondikeTextualView.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.view</a> &gt; <span class="el_source">KlondikeTextualView.java</span></div><h1>KlondikeTextualView.java</h1><pre class="source lang-java linenums">package klondike.view;
+
+import java.io.IOException;
+import java.util.List;
+import klondike.model.hw02.Card;
+import klondike.model.hw02.KlondikeModel;
+
+/**
+ * A textual view of the Klondike Game.
+ */
+public class KlondikeTextualView implements TextualView {
+  private final KlondikeModel&lt;?&gt; model;
+  private Appendable out;
+
+  /**
+   * Constructor which initializes the textual view for klondike.
+   *
+   * @param model which will be used to be represented.
+   */
+<span class="nc" id="L20">  public KlondikeTextualView(KlondikeModel&lt;?&gt; model) {</span>
+<span class="nc bnc" id="L21" title="All 2 branches missed.">    if (model == null) {</span>
+<span class="nc" id="L22">      throw new IllegalArgumentException(&quot;Model cannot be null&quot;);</span>
+    }
+<span class="nc" id="L24">    this.model = model;</span>
+<span class="nc" id="L25">  }</span>
+
+  /**
+   * Constructor which includes Appendable initialization.
+   *
+   * @param model which will be used to be represented.
+   * @param out which represents the appendable
+   */
+<span class="nc" id="L33">  public KlondikeTextualView(KlondikeModel&lt;?&gt; model, Appendable out) {</span>
+<span class="nc bnc" id="L34" title="All 4 branches missed.">    if (model == null || out == null) {</span>
+<span class="nc" id="L35">      throw new IllegalArgumentException(&quot;Model and Appendable cannot be null&quot;);</span>
+    }
+<span class="nc" id="L37">    this.model = model;</span>
+<span class="nc" id="L38">    this.out = out;</span>
+<span class="nc" id="L39">  }</span>
+
+  private String toStringHelper(String text) {
+<span class="nc bnc" id="L42" title="All 2 branches missed.">    if (text.length() == 1) {</span>
+<span class="nc" id="L43">      return &quot;  &quot; + text;</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">    } else if (text.length() == 2) {</span>
+<span class="nc" id="L45">      return &quot; &quot; + text;</span>
+    } else {
+<span class="nc" id="L47">      return text;</span>
+    }
+  }
+
+  @Override
+  public String toString() {
+<span class="nc" id="L53">    String resultView = &quot;&quot;;</span>
+
+<span class="nc" id="L55">    resultView += &quot;Draw:&quot;;</span>
+<span class="nc" id="L56">    List&lt;?&gt; drawCards = model.getDrawCards();</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">    if (drawCards.isEmpty()) {</span>
+<span class="nc" id="L58">      resultView += &quot; &quot;;</span>
+    } else {
+<span class="nc bnc" id="L60" title="All 2 branches missed.">      for (int idx = 0; idx &lt; drawCards.size(); idx++) {</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (idx == 0) {</span>
+<span class="nc" id="L62">          resultView += &quot; &quot; + drawCards.get(idx).toString();</span>
+        } else {
+<span class="nc" id="L64">          resultView += &quot;, &quot; + drawCards.get(idx).toString();</span>
+        }
+      }
+    }
+<span class="nc" id="L68">    resultView += &quot;\n&quot;;</span>
+
+<span class="nc" id="L70">    resultView += &quot;Foundation:&quot;;</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">    for (int indxx = 0; indxx &lt; model.getNumFoundations(); indxx++) {</span>
+<span class="nc" id="L72">      Card top = model.getCardAt(indxx);</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">      if (top == null) {</span>
+<span class="nc" id="L74">        resultView += &quot; &lt;none&gt;&quot;;</span>
+      } else {
+<span class="nc" id="L76">        resultView += &quot; &quot; + top.toString();</span>
+      }
+<span class="nc bnc" id="L78" title="All 2 branches missed.">      if (indxx &lt; model.getNumFoundations() - 1) {</span>
+<span class="nc" id="L79">        resultView += &quot;,&quot;;</span>
+      }
+    }
+<span class="nc" id="L82">    resultView += &quot;\n&quot;;</span>
+
+<span class="nc bnc" id="L84" title="All 2 branches missed.">    for (int row = 0; row &lt; model.getNumRows(); row++) {</span>
+<span class="nc" id="L85">      String rowString = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L87" title="All 2 branches missed.">      for (int pile = 0; pile &lt; model.getNumPiles(); pile++) {</span>
+<span class="nc" id="L88">        int heiight = model.getPileHeight(pile);</span>
+        String block;
+
+<span class="nc bnc" id="L91" title="All 2 branches missed.">        if (heiight == 0) {</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">          if (row == 0) {</span>
+<span class="nc" id="L93">            block = &quot;  X&quot;;</span>
+          } else {
+<span class="nc" id="L95">            block = &quot;   &quot;;</span>
+          }
+        } else {
+<span class="nc bnc" id="L98" title="All 2 branches missed.">          if (row &lt; heiight) {</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">            if (model.isCardVisible(pile, row)) {</span>
+<span class="nc" id="L100">              block = toStringHelper(model.getCardAt(pile, row).toString());</span>
+            } else {
+<span class="nc" id="L102">              block = toStringHelper(&quot;?&quot;);</span>
+            }
+          } else {
+<span class="nc" id="L105">            block = &quot;   &quot;;</span>
+          }
+        }
+
+<span class="nc" id="L109">        rowString += block;</span>
+      }
+
+<span class="nc" id="L112">      int lastNonSpace = -1;</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">      for (int index = 0; index &lt; rowString.length(); index++) {</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        if (rowString.charAt(index) != ' ') {</span>
+<span class="nc" id="L115">          lastNonSpace = index;</span>
+        }
+      }
+<span class="nc bnc" id="L118" title="All 2 branches missed.">      if (lastNonSpace &gt;= 0) {</span>
+<span class="nc" id="L119">        rowString = rowString.substring(0, lastNonSpace + 1);</span>
+      } else {
+<span class="nc" id="L121">        rowString = &quot;&quot;;</span>
+      }
+
+<span class="nc" id="L124">      resultView += rowString;</span>
+
+<span class="nc bnc" id="L126" title="All 2 branches missed.">      if (row &lt; model.getNumRows() - 1) {</span>
+<span class="nc" id="L127">        resultView += &quot;\n&quot;;</span>
+      }
+    }
+<span class="nc" id="L130">    return resultView;</span>
+  }
+
+  @Override
+  public void render() throws IOException {
+<span class="nc" id="L135">    out.append(this.toString()).append(&quot;\n&quot;);</span>
+<span class="nc" id="L136">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

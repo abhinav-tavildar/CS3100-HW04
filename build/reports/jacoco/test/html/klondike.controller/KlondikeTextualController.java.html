@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KlondikeTextualController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.controller</a> &gt; <span class="el_source">KlondikeTextualController.java</span></div><h1>KlondikeTextualController.java</h1><pre class="source lang-java linenums">package klondike.controller;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Scanner;
+import klondike.model.hw02.Card;
+import klondike.model.hw02.KlondikeModel;
+import klondike.view.KlondikeTextualView;
+import klondike.view.TextualView;
+
+/**
+ * A controller class for the Klondike Textual Game.
+ */
+public class KlondikeTextualController implements KlondikeController {
+  private final Readable input;
+  private final Appendable output;
+
+  /**
+   * constructor for klondiketextualcontroller.
+   *
+   * @param rd represents the readable.
+   * @param ap represents the appendable.
+   * @throws IllegalArgumentException if either is null.
+   */
+<span class="nc" id="L25">  public KlondikeTextualController(Readable rd, Appendable ap) throws IllegalArgumentException {</span>
+<span class="nc bnc" id="L26" title="All 4 branches missed.">    if (rd == null || ap == null) {</span>
+<span class="nc" id="L27">      throw new IllegalArgumentException(&quot;Readable and Appendable cannot be null&quot;);</span>
+    }
+<span class="nc" id="L29">    this.input = rd;</span>
+<span class="nc" id="L30">    this.output = ap;</span>
+<span class="nc" id="L31">  }</span>
+
+  @Override
+  public &lt;C extends Card&gt; void playGame(KlondikeModel&lt;C&gt; model, List&lt;C&gt; deck, boolean shuffle,
+                                        int numPiles, int numDraw)
+      throws IllegalArgumentException, IllegalStateException {
+<span class="nc bnc" id="L37" title="All 2 branches missed.">    if (model == null) {</span>
+<span class="nc" id="L38">      throw new IllegalArgumentException(&quot;Model can't be null&quot;);</span>
+    }
+
+<span class="nc" id="L41">    TextualView view = new KlondikeTextualView(model, this.output);</span>
+<span class="nc" id="L42">    startAndShow(model, view, deck, shuffle, numPiles, numDraw);</span>
+
+<span class="nc" id="L44">    Scanner scan = new Scanner(this.input);</span>
+<span class="nc" id="L45">    boolean running = true;</span>
+
+<span class="nc bnc" id="L47" title="All 4 branches missed.">    while (running &amp;&amp; !model.isGameOver()) {</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">      if (!scan.hasNext()) {</span>
+<span class="nc" id="L49">        throw new IllegalStateException(&quot;No more input.&quot;);</span>
+      }
+<span class="nc" id="L51">      String cmd = scan.next();</span>
+<span class="nc" id="L52">      running = doDirection(cmd, scan, model, view);</span>
+<span class="nc" id="L53">    }</span>
+
+<span class="nc bnc" id="L55" title="All 2 branches missed.">    if (running) {</span>
+<span class="nc" id="L56">      finishGame(model, view, deck.size());</span>
+    }
+<span class="nc" id="L58">  }</span>
+
+  private &lt;C extends Card&gt; void startAndShow(KlondikeModel&lt;C&gt; m, TextualView v,
+                                             List&lt;C&gt; deck, boolean shuffle,
+                                             int piles, int draw) {
+    try {
+<span class="nc" id="L64">      m.startGame(deck, shuffle, piles, draw);</span>
+<span class="nc" id="L65">      v.render();</span>
+<span class="nc" id="L66">      appendHelper(&quot;\n&quot;);</span>
+<span class="nc" id="L67">      appendHelper(&quot;Score: &quot; + m.getScore() + &quot;\n&quot;);</span>
+<span class="nc" id="L68">    } catch (IOException e) {</span>
+<span class="nc" id="L69">      throw new IllegalStateException(&quot;Cannot output.&quot;, e);</span>
+<span class="nc" id="L70">    } catch (RuntimeException e) {</span>
+<span class="nc" id="L71">      throw new IllegalStateException(&quot;Game could not be started.&quot;, e);</span>
+<span class="nc" id="L72">    }</span>
+<span class="nc" id="L73">  }</span>
+
+  private &lt;C extends Card&gt; boolean doDirection(String cmd, Scanner scan,
+                                               KlondikeModel&lt;C&gt; modell, TextualView vieww) {
+<span class="nc bnc" id="L77" title="All 2 branches missed.">    if (&quot;q&quot;.equalsIgnoreCase(cmd)) {</span>
+<span class="nc" id="L78">      quitNow(vieww, modell);</span>
+<span class="nc" id="L79">      return false;</span>
+    }
+    try {
+<span class="nc bnc" id="L82" title="All 2 branches missed.">      if (&quot;dd&quot;.equals(cmd)) {</span>
+<span class="nc" id="L83">        modell.discardDraw();</span>
+<span class="nc" id="L84">        renderPlusScore(modell, vieww);</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">      } else if (&quot;md&quot;.equals(cmd)) {</span>
+<span class="nc" id="L86">        int to = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        if (to == -1) {</span>
+<span class="nc" id="L88">          return false;</span>
+        }
+<span class="nc" id="L90">        modell.moveDraw(to - 1);</span>
+<span class="nc" id="L91">        renderPlusScore(modell, vieww);</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">      } else if (&quot;mdf&quot;.equals(cmd)) {</span>
+<span class="nc" id="L93">        int f = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        if (f == -1) {</span>
+<span class="nc" id="L95">          return false;</span>
+        }
+<span class="nc" id="L97">        modell.moveDrawToFoundation(f - 1);</span>
+<span class="nc" id="L98">        renderPlusScore(modell, vieww);</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">      } else if (&quot;mpf&quot;.equals(cmd)) {</span>
+<span class="nc" id="L100">        int from = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        if (from == -1) {</span>
+<span class="nc" id="L102">          return false;</span>
+        }
+<span class="nc" id="L104">        int item = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">        if (item == -1) {</span>
+<span class="nc" id="L106">          return false;</span>
+        }
+<span class="nc" id="L108">        modell.moveToFoundation(from - 1, item - 1);</span>
+<span class="nc" id="L109">        renderPlusScore(modell, vieww);</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">      } else if (&quot;mpp&quot;.equals(cmd)) {</span>
+<span class="nc" id="L111">        int from = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">        if (from == -1) {</span>
+<span class="nc" id="L113">          return false;</span>
+        }
+<span class="nc" id="L115">        int cnt = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        if (cnt == -1) {</span>
+<span class="nc" id="L117">          return false;</span>
+        }
+<span class="nc" id="L119">        int to = whichPosOrQuit(scan, modell, vieww);</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (to == -1) {</span>
+<span class="nc" id="L121">          return false;</span>
+        }
+<span class="nc" id="L123">        modell.movePile(from - 1, cnt, to - 1);</span>
+<span class="nc" id="L124">        renderPlusScore(modell, vieww);</span>
+<span class="nc" id="L125">      } else {</span>
+<span class="nc" id="L126">        appendHelper(&quot;Invalid move. Play again. &quot;);</span>
+<span class="nc" id="L127">        appendHelper(&quot;\n&quot;);</span>
+      }
+<span class="nc" id="L129">    } catch (RuntimeException ex) {</span>
+<span class="nc" id="L130">      appendHelper(&quot;Invalid move. Play again. &quot;);</span>
+<span class="nc" id="L131">      String msg = ex.getMessage();</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">      if (msg != null) {</span>
+<span class="nc" id="L133">        appendHelper(msg);</span>
+      }
+<span class="nc" id="L135">      appendHelper(&quot;\n&quot;);</span>
+<span class="nc" id="L136">    }</span>
+
+<span class="nc" id="L138">    return true;</span>
+  }
+
+  //figures out if next char is a positive number or a quit, and returns accordingly
+  private &lt;C extends Card&gt; int whichPosOrQuit(Scanner scan, KlondikeModel&lt;C&gt; model,
+                                              TextualView view) {
+<span class="nc bnc" id="L144" title="All 2 branches missed.">    while (scan.hasNext()) {</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">      if (scan.hasNextInt()) {</span>
+<span class="nc" id="L146">        int numb = scan.nextInt();</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">        if (numb &gt;= 0) {</span>
+<span class="nc" id="L148">          return numb;</span>
+        }
+<span class="nc" id="L150">      } else {</span>
+<span class="nc" id="L151">        String scanned = scan.next();</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">        if (&quot;q&quot;.equalsIgnoreCase(scanned)) {</span>
+<span class="nc" id="L153">          quitNow(view, model);</span>
+<span class="nc" id="L154">          return -1;</span>
+        }
+<span class="nc" id="L156">      }</span>
+    }
+<span class="nc" id="L158">    throw new IllegalStateException(&quot;No more input.&quot;);</span>
+  }
+
+  //helper to finish the game when needed
+  private &lt;C extends Card&gt; void finishGame(KlondikeModel&lt;C&gt; model, TextualView view, int size) {
+<span class="nc bnc" id="L163" title="All 2 branches missed.">    if (model.getScore() == size) {</span>
+<span class="nc" id="L164">      appendHelper(&quot;You win!&quot;);</span>
+<span class="nc" id="L165">      appendHelper(&quot;\n&quot;);</span>
+    } else {
+<span class="nc" id="L167">      appendHelper(&quot;Game over. Score: &quot; + model.getScore() + &quot;\n&quot;);</span>
+    }
+<span class="nc" id="L169">  }</span>
+
+  //helper to quit the game when the &quot;q&quot; or &quot;Q&quot; is called in scan
+  private &lt;C extends Card&gt; void quitNow(TextualView view, KlondikeModel&lt;C&gt; model) {
+<span class="nc" id="L173">    appendHelper(&quot;Game quit!\n&quot;);</span>
+<span class="nc" id="L174">    appendHelper(&quot;State of game when quit:\n&quot;);</span>
+    try {
+<span class="nc" id="L176">      view.render();</span>
+<span class="nc" id="L177">    } catch (IOException e) {</span>
+<span class="nc" id="L178">      throw new IllegalStateException(e);</span>
+<span class="nc" id="L179">    }</span>
+<span class="nc" id="L180">    appendHelper(&quot;\n&quot;);</span>
+<span class="nc" id="L181">    appendHelper(&quot;Score: &quot; + model.getScore() + &quot;\n&quot;);</span>
+<span class="nc" id="L182">  }</span>
+
+  //renders screen but also appends the score to the bottom of the view
+  private &lt;C extends Card&gt; void renderPlusScore(KlondikeModel&lt;C&gt; model, TextualView view) {
+    try {
+<span class="nc" id="L187">      view.render();</span>
+<span class="nc" id="L188">    } catch (IOException e) {</span>
+<span class="nc" id="L189">      throw new IllegalStateException(&quot;Cannot output.&quot;, e);</span>
+<span class="nc" id="L190">    }</span>
+<span class="nc" id="L191">    appendHelper(&quot;\n&quot;);</span>
+<span class="nc" id="L192">    appendHelper(&quot;Score: &quot;);</span>
+<span class="nc" id="L193">    appendHelper(String.valueOf(model.getScore()));</span>
+<span class="nc" id="L194">    appendHelper(&quot;\n&quot;);</span>
+<span class="nc" id="L195">  }</span>
+
+  //adds to the output
+  private void appendHelper(String s) {
+    try {
+<span class="nc" id="L200">      this.output.append(s);</span>
+<span class="nc" id="L201">    } catch (IOException e) {</span>
+<span class="nc" id="L202">      throw new IllegalStateException(&quot;Cannot output.&quot;, e);</span>
+<span class="nc" id="L203">    }</span>
+<span class="nc" id="L204">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

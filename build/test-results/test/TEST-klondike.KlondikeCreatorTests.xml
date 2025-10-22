@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="klondike.KlondikeCreatorTests" tests="4" skipped="0" failures="0" errors="0" timestamp="2025-10-22T07:55:26.425Z" hostname="AbhinavSurface" time="0.024">
+  <properties/>
+  <testcase name="testCreateWhiteheadPileNums" classname="klondike.KlondikeCreatorTests" time="0.018"/>
+  <testcase name="testBasicPileNums" classname="klondike.KlondikeCreatorTests" time="0.002"/>
+  <testcase name="testCreateWhiteheadShowsAllCards" classname="klondike.KlondikeCreatorTests" time="0.001"/>
+  <testcase name="testCreateBasicModelShowsTop" classname="klondike.KlondikeCreatorTests" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
